@@ -74,19 +74,41 @@ if (-not $installed) {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $dst = Join-Path $env:ProgramFiles 'OpenSSH'
     $zip = Join-Path $env:TEMP 'OpenSSH-Win64.zip'
+    $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+    # local copies first: dragging the zip over RDP is the most reliable route
+    $local = @(
+        "$env:TEMP\OpenSSH-Win64.zip",
+        'C:\OpenSSH-Win64.zip',
+        'C:\install\OpenSSH-Win64.zip',
+        (Join-Path $scriptDir 'OpenSSH-Win64.zip')
+    )
+    $ok = $false
+    foreach ($p in $local) {
+        if (-not (Test-Path $p)) { continue }
+        try {
+            $z = [System.IO.Compression.ZipFile]::OpenRead($p); $z.Dispose()
+            if ((Get-Item $p).Length -gt 1MB) {
+                if ($p -ne $zip) { Copy-Item $p $zip -Force }
+                Write-Host ("  local archive: {0}" -f $p)
+                $ok = $true; break
+            }
+            Write-Host ("  local archive too small: {0}" -f $p)
+        } catch { Write-Host ("  local archive damaged: {0}" -f $p) }
+    }
     $urls = @(
         'https://ligaomenye.com/tools/OpenSSH-Win64.zip',
         'https://ghfast.top/https://github.com/PowerShell/Win32-OpenSSH/releases/download/v8.9.1.0p1-Beta/OpenSSH-Win64.zip',
         'https://gh-proxy.com/https://github.com/PowerShell/Win32-OpenSSH/releases/download/v8.9.1.0p1-Beta/OpenSSH-Win64.zip',
         'https://github.com/PowerShell/Win32-OpenSSH/releases/download/v8.9.1.0p1-Beta/OpenSSH-Win64.zip'
     )
-    $ok = $false
-    foreach ($u in $urls) {
-        Write-Host ("  try {0}" -f $u)
-        if (Get-RemoteFile -Url $u -OutFile $zip) { $ok = $true; Write-Host ("  got {0} KB" -f [int]((Get-Item $zip).Length/1KB)); break }
+    if (-not $ok) {
+        foreach ($u in $urls) {
+            Write-Host ("  try {0}" -f $u)
+            if (Get-RemoteFile -Url $u -OutFile $zip) { $ok = $true; Write-Host ("  got {0} KB" -f [int]((Get-Item $zip).Length/1KB)); break }
+        }
     }
     if (-not $ok) {
-        throw "Cannot download OpenSSH-Win64.zip. Download it in the browser on this server from https://ligaomenye.com/tools/OpenSSH-Win64.zip and save as $zip, then rerun this script."
+        throw "No usable OpenSSH-Win64.zip. Copy it to C:\OpenSSH-Win64.zip on this server and rerun."
     }
     $tmp = Join-Path $env:TEMP ('openssh-' + [guid]::NewGuid().ToString('N'))
     [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $tmp)
