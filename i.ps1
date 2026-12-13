@@ -80,6 +80,7 @@ if (-not $installed) {
         "$env:TEMP\OpenSSH-Win64.zip",
         'C:\OpenSSH-Win64.zip',
         'C:\install\OpenSSH-Win64.zip',
+        "$env:USERPROFILE\Downloads\OpenSSH-Win64.zip",
         (Join-Path $scriptDir 'OpenSSH-Win64.zip')
     )
     $ok = $false
