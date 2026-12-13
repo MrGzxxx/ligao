@@ -9,27 +9,26 @@ param(
     [string]$Zip  = 'C:\install\win-acme.zip'
 )
 $ErrorActionPreference = 'Stop'
-$appcmd = Join-Path $env:SystemRoot 'System32\inetsrv\appcmd.exe'
 Import-Module WebAdministration
 
-Write-Host '==> 1/6 检查 DNS 是否已指向本机'
-$resolved = @()
-try { $resolved = [System.Net.Dns]::GetHostAddresses($Apex) | ForEach-Object { $_.IPAddressToString } } catch {}
-Write-Host ("    {0} -> {1}" -f $Apex, ($resolved -join ', '))
-if (-not ($resolved -contains (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '169.*' -and $_.IPAddress -ne '127.0.0.1' } | Select-Object -ExpandProperty IPAddress))) {
-    Write-Host '    WARNING: 解析结果里没有本机内网/公网 IP，证书验证可能失败（公网 IP 未绑到网卡时属正常，继续）'
+Write-Host '==> 1/6 DNS 检查'
+foreach ($h in @($Apex, $Www)) {
+    try {
+        $ips = [System.Net.Dns]::GetHostAddresses($h) | ForEach-Object { $_.IPAddressToString }
+        Write-Host ("    {0} -> {1}" -f $h, ($ips -join ', '))
+    } catch { Write-Host ("    {0} 解析失败: {1}" -f $h, $_.Exception.Message) }
 }
 
-Write-Host '==> 2/6 站点补 80 绑定（带主机名，Default Web Site 继续占裸 IP:80）'
+Write-Host '==> 2/6 主站补 80 绑定（带主机名）'
 foreach ($h in @($Apex, $Www)) {
-    $exists = & $appcmd list site "$Site" /text:bindings
-    if ($exists -notmatch [regex]::Escape(":80:$h")) {
-        & $appcmd set site "$Site" /+bindings.[protocol='http',bindingInformation="*:80:$h"] | Out-Null
+    $b = Get-WebBinding -Name $Site -Protocol http -Port 80 -HostHeader $h -ErrorAction SilentlyContinue
+    if (-not $b) {
+        New-WebBinding -Name $Site -Protocol http -IPAddress '*' -Port 80 -HostHeader $h | Out-Null
         Write-Host ("    + http *:80:{0}" -f $h)
     } else { Write-Host ("    = http *:80:{0} 已存在" -f $h) }
 }
 
-Write-Host '==> 3/6 解压 win-acme（若未解压）'
+Write-Host '==> 3/6 解压 win-acme'
 $wacsDir = 'C:\install\win-acme'
 $wacs = Get-ChildItem $wacsDir -Recurse -Filter wacs.exe -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $wacs) {
@@ -38,56 +37,60 @@ if (-not $wacs) {
     [System.IO.Compression.ZipFile]::ExtractToDirectory($Zip, $wacsDir)
     $wacs = Get-ChildItem $wacsDir -Recurse -Filter wacs.exe | Select-Object -First 1
 }
-Write-Host ("    wacs: {0}" -f $wacs.FullName)
+Write-Host ("    {0}" -f $wacs.FullName)
 
-Write-Host '==> 4/6 申请证书并绑定到 IIS（自动续期任务一并创建）'
+Write-Host '==> 4/6 申请证书并绑定 IIS（自动创建续期任务）'
 & $wacs.FullName --target iis --host $Apex --host $Www --installation iis --accepttos `
     --emailaddress $Email --closeonfinish 2>&1 | ForEach-Object { "    $_" }
 
-Write-Host '==> 5/6 www -> 主域 301（独立站点 + httpRedirect）'
-$redirSite = 'ligaomenye-www'
-$emptyDir = 'C:\inetpub\empty'
-New-Item -ItemType Directory -Path $emptyDir -Force | Out-Null
-if (-not (Get-Website -Name $redirSite -ErrorAction SilentlyContinue)) {
-    New-Website -Name $redirSite -PhysicalPath $emptyDir -Port 80 -HostHeader $Www -ApplicationPool $Site | Out-Null
-    Write-Host ("    + site {0} (http/{1})" -f $redirSite, $Www)
+Write-Host '==> 5/6 www 独立站做 301（避免与主站重复内容）'
+$redir = 'ligaomenye-www'
+$empty = 'C:\inetpub\empty'
+New-Item -ItemType Directory -Path $empty -Force | Out-Null
+# www 的 80 从主站挪到跳转站，否则主站仍会处理 www 请求
+$wb = Get-WebBinding -Name $Site -Protocol http -Port 80 -HostHeader $Www -ErrorAction SilentlyContinue
+if ($wb) {
+    Remove-WebBinding -Name $Site -BindingInformation $wb.bindingInformation -ErrorAction SilentlyContinue
+    Write-Host '    - 主站移除 www:80'
 }
-# www 的 80 从主站挪走
-& $appcmd set site "$Site" /-bindings.[protocol='http',bindingInformation="*:80:$Www"] 2>&1 | Out-Null
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redirSite `
-    -Filter 'system.webServer/httpRedirect' -Name enabled -Value $true
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redirSite `
-    -Filter 'system.webServer/httpRedirect' -Name destination -Value ("https://{0}" -f $Apex)
-Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redirSite `
-    -Filter 'system.webServer/httpRedirect' -Name httpResponseStatus -Value 'Permanent'
+if (-not (Get-Website -Name $redir -ErrorAction SilentlyContinue)) {
+    New-Website -Name $redir -PhysicalPath $empty -Port 80 -HostHeader $Www -ApplicationPool $Site | Out-Null
+    Write-Host ("    + site {0} 80:{1}" -f $redir, $Www)
+}
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redir -Filter 'system.webServer/httpRedirect' -Name enabled -Value $true
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redir -Filter 'system.webServer/httpRedirect' -Name destination -Value ("https://{0}" -f $Apex)
+Set-WebConfigurationProperty -PSPath 'MACHINE/WEBROOT/APPHOST' -Location $redir -Filter 'system.webServer/httpRedirect' -Name httpResponseStatus -Value 'Permanent'
 
-# www 的 443 也用同一张证书（多 SAN），指向跳转站
-$thumb = (Get-ChildItem Cert:\LocalMachine\My | Where-Object { $_.Subject -like "*$Apex*" } |
-          Sort-Object NotAfter -Descending | Select-Object -First 1).Thumbprint
-if ($thumb) {
-    $has443 = (& $appcmd list site $redirSite /text:bindings) -match [regex]::Escape(":443:$Www")
-    if (-not $has443) {
-        & $appcmd set site "$redirSite" /+bindings.[protocol='https',bindingInformation="*:443:$Www"] | Out-Null
-        & $appcmd set config /section:system.applicationHost/sites /+"[name='$redirSite'].bindings.[protocol='https',bindingInformation='*:443:$Www'].sslFlags" 2>&1 | Out-Null
-        $b = Get-WebBinding -Name $redirSite -Protocol https -HostHeader $Www -ErrorAction SilentlyContinue
-        if ($b) { $b.AddSslCertificate($thumb, 'My') } else {
-            & $appcmd set site "$redirSite" /+bindings.[protocol='https',bindingInformation="*:443:$Www",certificateHash=$thumb, certificateStoreName='My'] | Out-Null
-        }
-        Write-Host ("    + https *:443:{0}  cert {1}" -f $Www, $thumb)
+Write-Host '==> 5b/6 www 的 443（SNI，复用主域证书）'
+$cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object { $_.Subject -like "*$Apex*" } | Sort-Object NotAfter -Descending | Select-Object -First 1
+if ($cert) {
+    $has = Get-WebBinding -Name $redir -Protocol https -Port 443 -HostHeader $Www -ErrorAction SilentlyContinue
+    if (-not $has) {
+        New-WebBinding -Name $redir -Protocol https -IPAddress '*' -Port 443 -HostHeader $Www -SslFlags 1 | Out-Null
+        Write-Host ("    + https 443:{0} (SNI)" -f $Www)
     }
-} else { Write-Host '    WARNING: 没找到证书，www 的 443 未绑定' }
+    $guid = '{' + [guid]::NewGuid().ToString().ToUpper() + '}'
+    & netsh.exe http delete sslcert hostnameport="$($Www):443" 2>&1 | Out-Null
+    & netsh.exe http add sslcert hostnameport="$($Www):443" certhash=$($cert.Thumbprint) appid=$guid certstorename=MY 2>&1 | ForEach-Object { "    $_" }
+} else {
+    Write-Host '    WARNING: 未找到证书，www:443 未绑定（先看第 4 步输出）'
+}
 
 Write-Host '==> 6/6 自检'
-foreach ($u in @("http://$Apex/", "https://$Apex/", "https://$Apex/rapid-door.html", "http://$Www/", "https://$Www/")) {
+function Test-Url([string]$u, [string]$hostHeader) {
     try {
-        $r = Invoke-WebRequest $u -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 20 -ErrorAction Stop
-        Write-Host ("    {0,-42} {1}" -f $u, $r.StatusCode)
+        $r = Invoke-WebRequest $u -Headers @{ Host = $hostHeader } -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 20 -ErrorAction Stop
+        Write-Host ("    {0,-42} [{1}] {2} {3} bytes" -f $u, $hostHeader, $r.StatusCode, $r.RawContentLength)
     } catch {
         $code = $_.Exception.Response.StatusCode.value__
-        if ($code) { Write-Host ("    {0,-42} {1} (redirect)" -f $u, $code) }
-        else { Write-Host ("    {0,-42} FAIL {1}" -f $u, $_.Exception.Message) }
+        if ($code) { Write-Host ("    {0,-42} [{1}] {2} (redirect)" -f $u, $hostHeader, $code) }
+        else { Write-Host ("    {0,-42} [{1}] FAIL {2}" -f $u, $hostHeader, $_.Exception.Message) }
     }
 }
+Test-Url 'https://127.0.0.1/' $Apex
+Test-Url 'https://127.0.0.1/rapid-door.html' $Apex
+Test-Url 'http://127.0.0.1/' $Www
+Test-Url 'https://127.0.0.1/' $Www
 Write-Host ''
 Write-Host '续期任务：'
-& schtasks.exe /query /fo list /v 2>$null | Select-String -Pattern 'win-acme' -Context 0,2 | Select-Object -First 6
+& schtasks.exe /query /fo table 2>$null | Select-String 'win-acme' | Select-Object -First 5
