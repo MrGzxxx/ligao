@@ -10,6 +10,9 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 ZIP="${ZIP:-/tmp/ligaomenye-site.zip}"
 SSHOPT=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20)
 
+echo "==> 0/4 刷新 sitemap lastmod（按 git 提交日期）"
+python3 "$SRC/deploy/make_sitemap.py" || echo "    跳过 sitemap 刷新"
+
 echo "==> 1/4 打包 $SRC"
 python3 - "$SRC" "$ZIP" <<'PY'
 import sys, zipfile, pathlib
