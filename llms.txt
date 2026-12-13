@@ -47,7 +47,33 @@
 ## 产品与案例总览
 
 - 产品中心 — https://ligaomenye.com/products/
-- 工程案例 — https://ligaomenye.com/cases/
+- 工程案例总览 — https://ligaomenye.com/cases/
+
+## 选型指南（5篇）
+
+- 快速门和提升门有什么区别 — https://ligaomenye.com/guides/fast-door-vs-lifting-door.html — 速度 · 保温 · 密封 · 价格 · 场景
+- 快速门安装需要什么条件 — https://ligaomenye.com/guides/fast-door-installation.html — 门洞 · 门楣 · 电源 · 土建 · 工期
+- 工业门多少钱一平方 — https://ligaomenye.com/guides/industrial-door-price.html — 价格构成与影响因素
+- 道闸有几种类型 — https://ligaomenye.com/guides/barrier-gate-types.html — 直杆 · 曲杆 · 栅栏 · 空降闸 · 广告闸
+- 伸缩门和悬浮门有什么区别 — https://ligaomenye.com/guides/retractable-vs-suspended.html — 结构 · 地面 · 抗风 · 价格
+
+## 行业解决方案（2个）
+
+- 汽车工厂工业门方案 — https://ligaomenye.com/solutions/automotive.html — 焊装 · 涂装 · 总装 · 物流
+- 冷库快速门方案 — https://ligaomenye.com/solutions/cold-storage.html — -18℃ · 防结露 · 密封 · 加热
+
+## 售后服务
+
+- 工业门维修保养 — https://ligaomenye.com/services/maintenance.html — 快速门 · 提升门 · 伸缩门 · 道闸故障处理
+
+## 工程案例（6篇）
+
+- 赛力斯（渝安）快速门项目 — https://ligaomenye.com/cases/seres.html — 汽车工厂 · 车间通道 · 2024
+- ABB（中国）PVC快速门项目 — https://ligaomenye.com/cases/abb.html — 工业制造 · 车间通道
+- 东方希望水泥堆积门项目 — https://ligaomenye.com/cases/easthope.html — 水泥工厂 · 大洞口 · 2021
+- 某上市药企厂区悬浮门项目 — https://ligaomenye.com/cases/suspended-gate-case.html — 医药园区 · 主入口
+- 某上市药企厂区段滑门项目 — https://ligaomenye.com/cases/segment-gate-case.html — 医药园区 · 无地轨
+- 商业园区入口车辆识别道闸案例 — https://ligaomenye.com/cases/barrier-entry-case.html — 车牌识别 · 栅栏杆对开
 
 ## 代表项目（12个节选）
 
