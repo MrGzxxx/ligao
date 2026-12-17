@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工业门不动了、卡住了怎么办？先按这五步排查再叫人｜立高门业</title>
+<meta name="description" content="工业门不动作、卡在半空、开关到位不停，很多是电源、急停、遥控、限位或轨道上的小问题。按五步排查顺序：先看电源与急停，再试手动释放，再查遥控与感应，再看轨道与门帘，最后看电机与限位，再决定是现场处理还是叫维修。">
+<meta name="keywords" content="工业门不动,快速门卡住,工业门故障排查,提升门不动作,门帘跑偏,限位漂移,重庆工业门维修">
+<link rel="canonical" href="https://ligaomenye.com/news/industrial-door-troubleshooting.html">
+<link rel="sitemap" type="application/xml" href="https://ligaomenye.com/sitemap.xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="baidu-site-verification" content="codeva-g59a7F1ivo" />
+<meta name="google-site-verification" content="868kUaekqSOZlrUASsTuZd5doMvhhjfsNi5oPS90QJo">
+<meta name="360-site-verification" content="724e3b4ef9135ef3382a4fd31ab45613" />
+<meta name="applicable-device" content="pc,mobile">
+<meta property="og:type" content="article">
+<meta property="og:title" content="工业门不动了、卡住了怎么办？先按这五步排查再叫人">
+<meta property="og:description" content="工业门不动作、卡在半空、开关到位不停，很多是电源、急停、遥控、限位或轨道上的小问题。按五步排查顺序：先看电源与急停，再试手动释放，再查遥控与感应，再看轨道与门帘，最后看电机与限位，再决定是现场处理还是叫维修。">
+<meta property="og:url" content="https://ligaomenye.com/news/industrial-door-troubleshooting.html">
+<meta property="og:image" content="https://ligaomenye.com/images/products/rapid-door.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/favicon.png">
+<style>
+:root { --navy:#1a3a5c; --accent:#c43713; --ink:#293744; --muted:#5e6b77; --line:#d6dde3; --soft:#f8f9fa; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; }
+body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color:var(--ink); background:#fff; line-height:1.75; font-size:15px; }
+img { max-width:100%; display:block; }
+a { color:var(--navy); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.inner { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+/* nav */
+nav { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); }
+nav .inner { display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+.logo { font-size:21px; font-weight:700; color:var(--navy); letter-spacing:.5px; white-space:nowrap; }
+.logo span { color:var(--accent); }
+.nav-check { display:none; }
+.nav-burger { display:none; cursor:pointer; margin-left:auto; color:var(--navy); }
+nav .links { display:flex; gap:24px; list-style:none; align-items:center; }
+nav .links a { font-size:14px; font-weight:600; color:#45515b; padding:5px 0; border-bottom:2px solid transparent; }
+nav .links a:hover { color:var(--accent); border-bottom-color:var(--accent); text-decoration:none; }
+nav .tel { font-weight:700; color:var(--navy); white-space:nowrap; }
+@media (max-width:820px) {
+  .nav-burger { display:block; }
+  nav .inner { gap:10px; }
+  nav .links { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; align-items:stretch; gap:0; padding:6px 20px 14px; border-bottom:1px solid var(--line); box-shadow:0 6px 12px rgba(26,58,92,.06); }
+  nav .links li { border-top:1px solid #eef1f4; }
+  nav .links a { display:block; padding:11px 0; border-bottom:0; }
+  .nav-check:checked ~ .links { display:flex; }
+}
+
+/* breadcrumb */
+.crumb { font-size:13px; color:var(--muted); padding:14px 0 0; }
+.crumb a { color:var(--muted); }
+.crumb span { margin:0 6px; color:#b6c1cb; }
+
+/* hero */
+.phero { padding:26px 0 40px; border-bottom:1px solid var(--line); }
+.phero-in { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; }
+.kicker { display:inline-block; font-size:13px; color:var(--accent); border:1px solid #eccfc6; background:#fdf5f2; padding:3px 10px; border-radius:2px; margin-bottom:14px; }
+.phero h1 { font-size:42px; font-weight:800; line-height:1.3; color:var(--navy); letter-spacing:.5px; margin-bottom:16px; }
+.phero h1 small { display:block; font-size:15px; font-weight:400; color:var(--muted); letter-spacing:0; margin-top:10px; }
+.lead { font-size:16px; color:#3d4d5c; margin-bottom:20px; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.badges span { font-size:13px; color:#435d73; background:#eef2f5; padding:4px 10px; border-radius:2px; }
+.btns { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.btn { display:inline-block; padding:12px 22px; border-radius:3px; font-size:15px; font-weight:600; border:1px solid transparent; transition:background .15s,color .15s,border-color .15s; }
+.btn:hover { text-decoration:none; }
+.btn.primary { background:var(--accent); color:#fff; }
+.btn.primary:hover { background:#a92d0f; }
+.btn.ghost { border-color:#b9c5cf; color:var(--navy); background:#fff; }
+.btn.ghost:hover { border-color:var(--navy); }
+.btn:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
+.phero-visual img { width:100%; height:auto; border:1px solid var(--line); border-radius:3px; background:#f4f4f4; }
+.phero-visual .cap { font-size:13px; color:var(--muted); margin-top:9px; }
+
+/* layout */
+.pbody { display:grid; grid-template-columns:minmax(0,1fr) 316px; gap:48px; padding:44px 0 60px; align-items:start; }
+article, aside { min-width:0; }
+article section + section { margin-top:42px; }
+article h2 { font-size:28px; font-weight:750; color:var(--navy); line-height:1.4; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+article h3 { font-size:17px; color:var(--navy); margin:22px 0 8px; }
+article p { margin-bottom:12px; }
+article ul,article ol { margin:0 0 14px 20px; }
+article li { margin-bottom:7px; }
+strong { color:#1f2f3d; }
+
+/* table */
+.tw { overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; margin:6px 0 16px; }
+table { border-collapse:collapse; width:100%; font-size:14px; min-width:520px; table-layout:auto; }
+td, th { word-break:break-word; }
+th,td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#f2f5f8; color:var(--navy); font-weight:600; white-space:nowrap; }
+td:first-child { white-space:nowrap; color:#3d4d5c; }
+.yes { color:#1f7a4d; font-weight:600; }
+.no { color:#a33; font-weight:600; }
+.mid { color:#9a6a12; font-weight:600; }
+
+/* note */
+.note { background:var(--soft); border-left:3px solid #9fb1c1; padding:12px 16px; font-size:14px; color:#4a5a68; margin:14px 0; }
+.note b { color:var(--navy); }
+
+/* gallery */
+.gal { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+.gal figure { margin:0; }
+.gal img { width:100%; height:170px; object-fit:cover; border:1px solid var(--line); border-radius:3px; background:#f4f4f4; }
+.gal figcaption { font-size:12.5px; color:var(--muted); margin-top:7px; }
+
+/* faq */
+details { border:1px solid var(--line); border-radius:3px; padding:14px 16px; margin-bottom:10px; background:#fff; }
+details[open] { background:#fcfdfe; }
+summary { font-weight:600; color:var(--navy); cursor:pointer; font-size:15.5px; list-style:none; position:relative; padding-right:22px; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; position:absolute; right:0; top:-2px; color:var(--accent); font-weight:400; font-size:20px; }
+details[open] summary::after { content:"\2013"; }
+details p { margin:10px 0 0; font-size:14.5px; color:#455564; }
+
+/* aside */
+aside { position:sticky; top:84px; }
+.card { border:1px solid var(--line); border-radius:4px; padding:20px; background:#fff; box-shadow:0 1px 2px rgba(26,58,92,.03); }
+.card h3 { font-size:16px; color:var(--navy); margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+.card .row { display:flex; gap:8px; font-size:14px; color:#455564; margin-bottom:9px; line-height:1.65; }
+.card .row b { flex:0 0 40px; color:var(--navy); font-weight:600; }
+.card .row span { flex:1 1 auto; min-width:0; }
+.card .phone { display:block; font-size:22px; font-weight:700; color:var(--accent); letter-spacing:.5px; margin:2px 0 16px; }
+.qrbox { text-align:center; border-top:1px dashed var(--line); margin-top:14px; padding-top:16px; }
+.qrbox img { width:168px; height:168px; margin:0 auto 8px; border:1px solid var(--line); border-radius:3px; }
+.qrbox p { font-size:13px; color:var(--muted); line-height:1.6; }
+.card + .card { margin-top:16px; }
+.card ul { margin:0; padding:0; list-style:none; }
+.card ul li { font-size:14px; padding:7px 0; border-bottom:1px solid #eef1f4; }
+.card ul li:last-child { border-bottom:0; }
+
+/* related */
+.related { background:var(--soft); padding:40px 0; border-top:1px solid var(--line); }
+.related h2 { font-size:20px; color:var(--navy); margin-bottom:18px; }
+.rel-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.rel-grid a { display:block; border:1px solid var(--line); background:#fff; border-radius:3px; padding:16px; color:var(--ink); }
+.rel-grid a:hover { border-color:#879bae; text-decoration:none; }
+.rel-grid b { display:block; color:var(--navy); font-size:15.5px; margin-bottom:5px; }
+.rel-grid span { font-size:13px; color:var(--muted); }
+
+/* cta strip */
+.strip { background:var(--navy); color:#fff; padding:34px 0; }
+.strip .inner { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.strip p { font-size:17px; }
+.strip small { display:block; font-size:13px; color:#b9cade; margin-top:4px; }
+.strip .btn.primary { background:var(--accent); }
+
+footer { background:#12293f; color:#93a7ba; padding:26px 0; font-size:13px; text-align:center; line-height:2; }
+footer a { color:#c3d3e0; }
+
+@media (max-width:980px) {
+  .pbody { grid-template-columns:1fr; gap:34px; }
+  aside { position:static; }
+  .phero-in { grid-template-columns:1fr; gap:26px; }
+  .phero h1 { font-size:31px; }
+  .rel-grid { grid-template-columns:repeat(2,1fr); }
+  .gal { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:560px) {
+  table { min-width:0; font-size:12.5px; }
+  th, td { padding:7px 8px; }
+  td:first-child { white-space:normal; }
+  article h2 { font-size:22px; }
+  .pbody { padding:32px 0 44px; }
+  .gal { grid-template-columns:1fr; }
+  .gal img { height:200px; }
+  .rel-grid { grid-template-columns:1fr; }
+  .strip p { font-size:15px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "工业门不动了、卡住了怎么办？先按这五步排查再叫人",
+      "description": "工业门不动作、卡在半空、开关到位不停，很多是电源、急停、遥控、限位或轨道上的小问题。按五步排查顺序：先看电源与急停，再试手动释放，再查遥控与感应，再看轨道与门帘，最后看电机与限位，再决定是现场处理还是叫维修。",
+      "image": ["https://ligaomenye.com/images/products/rapid-door.jpg"],
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Organization",
+        "name": "重庆立高门业有限公司",
+        "url": "https://ligaomenye.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "重庆立高门业有限公司",
+        "url": "https://ligaomenye.com/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ligaomenye.com/news/industrial-door-troubleshooting.html"
+      }
+    },
+        {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "工业门按遥控没反应，最常见的是什么原因？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按概率排，先查急停按钮是否被按下、空气开关是否跳闸、插头是否被拔，再查遥控电池和是否需要对码，最后看控制箱故障指示和安全装置是否触发。这四项占现场排查的大多数情况，先看这些再考虑叫维修。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "门卡在半空，自己能不能先手动放下来？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，但要在门体下方没人、且站在较低位置操作，按机型的释放方式（拉绳、手摇或离合）缓慢放到位，不要松手让门猛落。放下来之后先断电再检查卡住的原因，不要反复按遥控硬冲。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "限位跑偏自己能不能调？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多数控制箱有限位设定流程，按说明书可以重新设一次。但先要确认门体上下方向正确、门体没被撞变形；如果调完后仍然漂移，或轨道、弹簧有异响，就不要再反复调，直接联系维修。"
+          }
+        }
+      ]
+    },
+        {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ligaomenye.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "新闻资讯",
+          "item": "https://ligaomenye.com/news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "安装避坑",
+          "item": "https://ligaomenye.com/news/industry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "工业门不动了、卡住了怎么办？先按这五步排查再叫人",
+          "item": "https://ligaomenye.com/news/industrial-door-troubleshooting.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+var el = document.createElement("script");
+el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?a621feca41deec510d1234a21c90be384ed283fc5f08df425b695a6abe0004a7fd9a9dcb5ced4d7780eb6f3bbd089073c2a6d54440560d63862bbf4ec01bba3a";
+el.id = "ttzz";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(el, s);
+})(window)
+</script>
+</head><body>
+<nav>
+  <div class="inner">
+    <a class="logo" href="../">立高<span>门业</span></a>
+    <input type="checkbox" id="navtoggle" class="nav-check" aria-hidden="true">
+    <label for="navtoggle" class="nav-burger" aria-label="打开菜单"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></label>
+    <ul class="links">
+<li><a href="../#about">关于我们</a></li>
+<li><a href="../products/">产品中心</a></li>
+<li><a href="../cases/">工程案例</a></li>
+<li><a href="../news/">新闻资讯</a></li>
+<li><a href="../#certs">资质证书</a></li>
+<li><a href="../#contact">联系我们</a></li>
+</ul>
+    <a class="tel" href="tel:18983919000">189-8391-9000</a>
+  </div>
+</nav>
+<div class="inner"><div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="./index.html">新闻资讯</a><span>/</span><a href="./industry/index.html">安装避坑</a><span>/</span>工业门不动了、卡住了怎么办？先按这五步排查再叫人</div></div>
+
+<header class="phero">
+  <div class="inner phero-in">
+    <div>
+      <span class="kicker">故障排查</span>
+      <h1>工业门不动了、卡住了怎么办？先按这五步排查再叫人</h1>
+      <p class="lead">工业门某天早上按遥控没反应，或者走到半空卡住不动，现场第一反应都是叫维修。其实不少情况是电源被拔了、急停被按了、遥控没电了或者门帘勾到了东西，人在现场两三分钟就能查出来。下面按顺序说清五步排查该看什么，以及哪几种现象出现时别再硬试、直接叫维修。</p>
+      <div class="badges"><span>故障排查</span><span>维保</span><span>快速门</span></div>
+      <div class="btns">
+        <a class="btn primary" href="tel:18983919000">189-8391-9000</a>
+        <a class="btn ghost" href="../#contact">上门勘测 / 微信咨询</a>
+      </div>
+    </div>
+    <div class="phero-visual">
+      <img src="../images/products/rapid-door.jpg" alt="工业门故障排查与维保 — 重庆立高门业" width="1200" height="900" style="height:420px;object-fit:cover" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<div class="inner pbody">
+  <article>
+    <section>
+      <h2>一、先看电源和急停，别急着拆线</h2>
+      <p>第一步永远是确认供电和急停状态。看控制箱电源指示灯亮不亮，空气开关有没有跳，插头有没有被拔（车间做清洁、检修其他设备时最常见）。再沿门框和立柱找急停按钮：急停被按下去之后，门会保持断开，按遥控不会有任何反应，复位方式是顺时针旋起或拉出，不同机型不一样，看按钮上的箭头。</p>
+      <p>控制箱上如果有故障代码或数码管显示，先把代码记下来，再报给厂家或维修人员。断电再送电之前，确认门口没有人和物，避免上一轮的指令在重新上电时被执行。</p>
+    </section>
+
+    <section>
+      <h2>二、手动释放试一下，判断是电气还是机械</h2>
+      <p>电源没问题还是不动，就用手动释放（有的机型是拉绳、有的是手摇、有的是脱开离合）把门盘到半开位置，再恢复。这一步的目的不是修好它，而是分清问题出在哪一侧：</p>
+      <p>手动能顺畅盘动、重新上电后仍然不动——多半在电气侧（遥控、感应、限位、控制板）；手动盘起来就很沉、有卡顿或异响——多半是机械侧（门帘卡住、导轨变形、弹簧或配重、卷轴缠了东西）。分清方向之后，接下来要看的地方就少了一半。手动操作前一定要确认门体下方没有人，且在较低位置操作，防止门体下坠。</p>
+    </section>
+
+    <section>
+      <h2>三、遥控没反应，先换电池再看感应</h2>
+      <p>遥控按了灯不亮或者要走近才灵，先换电池。多数遥控是 27A 或 23A 电池，也有纽扣电池，拆开看型号。换完对不了码的，按说明书做一次对码。</p>
+      <p>如果门是自动感应的，查雷达和地磁探头：探头表面有没有被灰尘、油污或水汽糊住，角度有没有被叉车撞偏，接线有没有松。安全保护类装置（防夹红外、安全光幕、底边气囊）被触发或本身坏了，门同样不会关——不少控制箱会亮故障灯，提示保护装置动作，查一下门体两侧的发射端、接收端有没有被挡住或对不上。安全装置出问题的门不要短接或屏蔽，先修好再用。</p>
+    </section>
+
+    <section>
+      <h2>四、卡在半空或跑偏，看轨道、门帘和卷轴</h2>
+      <p>门帘卡住最常见的原因是碰撞或刮擦：叉车、托盘、推车顶到门帘或导轨，门帘从导轨里脱出，或者门帘上被划破的边角卡在卷轴里。发现脱轨不要反复按遥控硬冲，会把脱出的部分卷得更紧，甚至拉坏帘布。停掉电源，手动把门放到低位，把门帘重新装回导轨，检查导轨有没有变形、螺丝有没有松。</p>
+      <p>门跑偏、开关到位不停，多半是限位漂移。限位是记录开、关两个停止位置的开关或编码器，门体被撞过、帘布换过、电机皮带松了之后都可能偏。多数控制箱有一套调限位的按键流程，按说明书重新设定一次；调之前先确认门体上下行方向正确，方向反了要先在控制箱里改相序或换线，不要在限位设置里凑。</p>
+    </section>
+
+    <section>
+      <h2>五、哪些情况别自己动手，直接叫维修</h2>
+      <p>下面几种情况建议停下来联系厂家或维修：门体明显下坠、听到钢丝绳或弹簧异响、卷轴发出连续金属摩擦声——这些涉及平衡系统，自行调整有门体坠落风险；控制板烧坏、有焦味或冒烟；门体被撞后立柱变形、地脚松动；以及反复出现同一种故障、每次复位后没多久又犯。叫维修前把这几项先记清楚：门型号、门洞尺寸、故障现象和出现频率、控制箱上的故障代码，能省掉一轮上门。</p>
+      <p>日常预防比事后修简单：每季度清一次导轨和感应探头，半年查一次手动释放、安全装置和限位，用门的时候别让车去顶门帘，也别把托盘堆在门洞旁边挡住感应。装门时如果门洞侧墙或地轨条件一般，后续容易被撞、跑偏，<a href="../rapid-door.html">快速门</a>这类高频开关的门型对轨道平整度和净空要求更高，选型阶段把这些核清楚，比日后修门划算。</p>
+    </section>
+
+    <section>
+      <h2>关于立高门业</h2>
+      <p>重庆立高门业有限公司从 2011 年开始做工业门，快速门、提升门、伸缩门、悬浮门、道闸等十五个系列，服务汽车、医药、建材、物流行业的工厂和园区。遇到门不动作、卡住、跑偏这类问题，一般先问清型号和现象，能远程判断的先远程指导，需要上门的按现场情况安排。</p>
+      <p>官网：<a href="https://ligaomenye.com/">ligaomenye.com</a>　联系电话：189-8391-9000</p>
+    </section>
+
+    <section>
+      <h2>常见问题</h2>
+      <details><summary>工业门按遥控没反应，最常见的是什么原因？</summary><p>按概率排，先查急停按钮是否被按下、空气开关是否跳闸、插头是否被拔，再查遥控电池和是否需要对码，最后看控制箱故障指示和安全装置是否触发。这四项占现场排查的大多数情况，先看这些再考虑叫维修。</p></details>
+      <details><summary>门卡在半空，自己能不能先手动放下来？</summary><p>可以，但要在门体下方没人、且站在较低位置操作，按机型的释放方式（拉绳、手摇或离合）缓慢放到位，不要松手让门猛落。放下来之后先断电再检查卡住的原因，不要反复按遥控硬冲。</p></details>
+      <details><summary>限位跑偏自己能不能调？</summary><p>多数控制箱有限位设定流程，按说明书可以重新设一次。但先要确认门体上下方向正确、门体没被撞变形；如果调完后仍然漂移，或轨道、弹簧有异响，就不要再反复调，直接联系维修。</p></details>
+    </section>
+    </article>
+<aside>
+  <div class="card">
+    <h3>按现场条件报价</h3>
+    <a href="tel:18983919000" class="phone">189-8391-9000</a>
+    <div class="row"><b>公司</b><span>重庆立高门业有限公司</span></div>
+    <div class="row"><b>地址</b><span>重庆市巴南区公平场大道845号附17号</span></div>
+    <div class="row"><b>服务</b><span>勘测 · 设计 · 生产 · 安装 · 维保</span></div>
+    <div class="qrbox">
+      <img src="../images/wechat-qr.png" alt="微信咨询二维码 — 立高门业 郭纪敏" width="168" height="168" loading="lazy">
+      <p>微信扫码，加我好友<br>郭纪敏 · 189-8391-9000</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>常被问到</h3>
+    <ul>
+      <li>能不能先上门量尺寸？</li>
+      <li>旧门能不能只换门体？</li>
+      <li>外地项目做不做？</li>
+      <li>交期一般多久？</li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<section class="strip">
+  <div class="inner">
+    <p>不确定该用哪一种门？<small>把洞口尺寸、通行频率、现场照片发过来，我们给方案和报价。</small></p>
+    <a class="btn primary" href="tel:18983919000"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:7px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>189-8391-9000</a>
+  </div>
+</section>
+
+<section class="related">
+  <div class="inner">
+    <h2>相关页面</h2>
+    <div class="rel-grid"><a href="../guides/industrial-door-price.html"><b>工业门价格</b><span>价格构成与询价清单</span></a><a href="../rapid-door.html"><b>快速门</b><span>门体、电机与安全配置</span></a><a href="../services/maintenance.html"><b>维修保养</b><span>低价配置的后期成本</span></a><a href="../#contact"><b>联系我们</b><span>按配置报价</span></a></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2011-2026 重庆立高门业有限公司 &nbsp;|&nbsp; 15年工业门自研品牌</p>
+  <p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">渝ICP备2022002772号-1</a></p>
+  <p><a href="../">返回首页</a> · <a href="../#products">全部产品</a> · <a href="../#contact">联系方式</a></p>
+</footer>
+</body>
+</html>
